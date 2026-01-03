@@ -1,4 +1,4 @@
-const API_KEY = "55bf021ab0c1becc8a5762dcb722518b";
+const API_KEY = "ur api key";
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
 
 const form = document.getElementById("searchForm");
