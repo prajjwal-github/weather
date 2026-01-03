@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app" aria-label="Weather Dashboard">
+
+    <!-- Search -->
+    <header class="search-section">
+      <h1 class="app-title">Weather</h1>
+
+      <form id="searchForm" aria-label="Search city weather">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city..."
+          aria-label="City name"
+          required
+        />
+        <button type="submit" aria-label="Search weather">
+          🔍
+        </button>
+      </form>
+    </header>
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden" aria-live="polite">
+      Loading weather…
+    </div>
+
+    <!-- Error -->
+    <p id="error" class="error hidden" role="alert"></p>
+
+    <!-- Current Weather -->
+    <section id="currentWeather" class="current-weather hidden" aria-label="Current weather">
+      <div class="weather-main">
+        <img id="weatherIcon" alt="Weather icon" />
+        <div>
+          <h2 id="cityName"></h2>
+          <p id="condition"></p>
+        </div>
+      </div>
+
+      <div class="temperature">
+        <span id="temp">0</span>°C
+      </div>
+
+      <div class="details">
+        <div>💧 <span id="humidity"></span>%</div>
+        <div>💨 <span id="wind"></span> km/h</div>
+      </div>
+    </section>
+
+    <!-- Forecast -->
+    <section id="forecast" class="forecast" aria-label="5 day forecast"></section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

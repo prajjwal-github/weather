@@ -1,0 +1,168 @@
+:root {
+  --glass: rgba(255, 255, 255, 0.18);
+  --blur: blur(20px);
+  --radius: 22px;
+  --text: #fff;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #1e3c72, #2a5298);
+  transition: background 0.6s ease;
+  overflow-x: hidden;
+}
+
+/* 🌤️ BACKGROUNDS */
+.clear-bg { background: linear-gradient(180deg,#1e3c72,#2a5298); }
+.night-bg { background: linear-gradient(180deg,#0f2027,#203a43); }
+.rain-bg  { background: linear-gradient(180deg,#314755,#26a0da); }
+.snow-bg  { background: linear-gradient(180deg,#83a4d4,#b6fbff); }
+
+/* 🌧️ / ❄️ EFFECT LAYER */
+.weather-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* APP LAYER */
+.app {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 420px;
+  padding: 1rem;
+  color: var(--text);
+}
+
+/* SEARCH */
+.search-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+button {
+  width: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #00eaff;
+  cursor: pointer;
+}
+
+/* GLASS CARDS */
+.current-weather,
+.forecast-card {
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+/* CURRENT WEATHER */
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.weather-main img {
+  width: 64px;
+}
+
+.temperature {
+  font-size: 3.2rem;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.9;
+}
+
+/* FORECAST */
+.forecast {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1rem;
+}
+
+.forecast-card {
+  text-align: center;
+}
+
+.forecast-card img {
+  width: 42px;
+}
+
+/* 🌧️ RAIN */
+.rain {
+  position: absolute;
+  top: -20px;
+  width: 2px;
+  height: 20px;
+  background: rgba(255,255,255,0.5);
+  animation: rain linear infinite;
+}
+
+@keyframes rain {
+  to { transform: translateY(110vh); }
+}
+
+/* ❄️ SNOW */
+.snow {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: snow linear infinite;
+}
+
+@keyframes snow {
+  to { transform: translateY(110vh); }
+}
+
+/* LOADER & ERROR */
+.hidden { display: none; }
+
+.error {
+  text-align: center;
+  margin-top: 1rem;
+  color: #ffb3b3;
+}
